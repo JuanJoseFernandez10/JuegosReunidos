@@ -1,0 +1,257 @@
+---
+---
+
+<div class="w-full px-4 py-6">
+  <h3 class="text-3xl font-bold text-center mb-6">Tienda</h3>
+
+  <div class="flex flex-col items-center gap-4 mb-8">
+    <input
+      type="text"
+      id="buscador-tienda"
+      placeholder="Buscar productos..."
+      class="w-full max-w-md px-4 py-2 border-2 border-amber-400 rounded-lg text-lg focus:outline-none focus:border-amber-600"
+    />
+    <div class="flex gap-3 flex-wrap justify-center" id="filtros-categoria">
+      <button class="filtro-cat px-4 py-2 rounded-lg bg-amber-400 font-bold text-amber-900 border-2 border-amber-600" data-cat="todas">Todas</button>
+      <button class="filtro-cat px-4 py-2 rounded-lg bg-amber-200 font-bold text-amber-900 border-2 border-amber-300" data-cat="ropa">Ropa</button>
+      <button class="filtro-cat px-4 py-2 rounded-lg bg-amber-200 font-bold text-amber-900 border-2 border-amber-300" data-cat="coleccionables">Coleccionables</button>
+      <button class="filtro-cat px-4 py-2 rounded-lg bg-amber-200 font-bold text-amber-900 border-2 border-amber-300" data-cat="hogar">Hogar</button>
+    </div>
+  </div>
+
+  <div id="indicators-carousel" class="relative w-full mb-8" data-carousel="slide">
+    <div class="relative h-56 overflow-hidden rounded-base md:h-96">
+      <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
+        <img src="/assets/Tienda/camiseta1.webp" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+        <img src="/assets/Tienda/camiseta2.webp" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+        <img src="/assets/Tienda/camiseta3.webp" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+        <img src="/assets/Tienda/camiseta4.webp" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+        <img src="/assets/Tienda/imagen5.webp" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+    </div>
+    <div class="absolute z-30 flex -translate-x-1/2 space-x-3 rtl:space-x-reverse bottom-5 left-1/2">
+      <button type="button" class="w-3 h-3 rounded-base" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
+      <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
+      <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
+      <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
+      <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
+    </div>
+    <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+        <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
+        <span class="sr-only">Previous</span>
+      </span>
+    </button>
+    <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+        <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
+        <span class="sr-only">Next</span>
+      </span>
+    </button>
+  </div>
+
+  <div id="carrito-info" class="text-right mb-4 text-lg font-bold text-amber-900">
+    🛒 Carrito: <span id="contador-carrito">0</span> artículos
+  </div>
+
+  <div id="productos-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <p class="col-span-full text-center text-xl text-gray-500">Cargando productos...</p>
+  </div>
+</div>
+
+<script>
+  import { obtenerProductos, buscarProductos } from "../../scripts/api.js";
+  import { mostrarToast } from "../../scripts/toast.js";
+  import { crearModal } from "../../scripts/modal.js";
+
+  const contenedor = document.getElementById("productos-container");
+  const buscador = document.getElementById("buscador-tienda");
+  const contadorCarrito = document.getElementById("contador-carrito");
+  let todosLosProductos = [];
+  let carrito = JSON.parse(localStorage.getItem("carrito") || "[]");
+
+  function actualizarContadorCarrito() {
+    contadorCarrito.textContent = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+  }
+  actualizarContadorCarrito();
+
+  async function cargarProductos() {
+    try {
+      const productos = await obtenerProductos();
+      todosLosProductos = productos;
+      mostrarProductos(productos);
+    } catch (error) {
+      contenedor.innerHTML = `<p class="col-span-full text-center text-xl text-red-500">Error al cargar productos. Inténtalo de nuevo.</p>`;
+    }
+  }
+
+  function mostrarProductos(productos) {
+    if (productos.length === 0) {
+      contenedor.innerHTML = `<p class="col-span-full text-center text-xl text-gray-500">No se encontraron productos.</p>`;
+      return;
+    }
+
+    contenedor.innerHTML = "";
+    productos.forEach((producto) => {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "bg-white rounded-xl shadow-lg overflow-hidden border border-amber-200 hover:shadow-xl transition-shadow";
+      tarjeta.style.animation = "fadeIn 0.3s ease-out";
+
+      tarjeta.innerHTML = `
+        <img src="${producto.imagen}" alt="${producto.nombre}" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded">${producto.categoria}</span>
+          <h4 class="text-lg font-bold mt-2">${producto.nombre}</h4>
+          <p class="text-gray-600 text-sm mt-1">${producto.descripcion}</p>
+          <p class="text-2xl font-bold text-amber-800 mt-3">${producto.precio.toFixed(2)} €</p>
+          <button class="btn-carrito w-full mt-3 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg transition-colors"
+            data-id="${producto.id}" data-nombre="${producto.nombre}" data-precio="${producto.precio}">
+            Añadir al carrito
+          </button>
+        </div>
+      `;
+
+      if (tarjeta.firstElementChild) {
+        const btn = tarjeta.querySelector(".btn-carrito");
+        btn.addEventListener("click", () => {
+          const existente = carrito.find((item) => item.id === producto.id);
+          if (existente) {
+            existente.cantidad++;
+          } else {
+            carrito.push({ id: producto.id, nombre: producto.nombre, precio: producto.precio, cantidad: 1 });
+          }
+          actualizarContadorCarrito();
+          mostrarToast(`${producto.nombre} añadido al carrito`, "exito");
+        });
+
+        tarjeta.addEventListener("mouseover", () => {
+          tarjeta.style.transform = "translateY(-4px)";
+          tarjeta.style.transition = "transform 0.2s";
+        });
+        tarjeta.addEventListener("mouseout", () => {
+          tarjeta.style.transform = "translateY(0)";
+        });
+
+        tarjeta.addEventListener("dblclick", () => {
+          crearModal(
+            producto.nombre,
+            `<img src="${producto.imagen}" alt="${producto.nombre}" class="w-full h-48 object-cover rounded mb-4">
+             <p><strong>Precio:</strong> ${producto.precio.toFixed(2)} €</p>
+             <p><strong>Categoría:</strong> ${producto.categoria}</p>
+             <p><strong>Descripción:</strong> ${producto.descripcion}</p>`
+          );
+        });
+
+        tarjeta.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          mostrarToast(`Has hecho clic derecho en: ${producto.nombre}`, "warning");
+        });
+      }
+
+      contenedor.appendChild(tarjeta);
+    });
+  }
+
+  function filtrarPorCategoria(categoria) {
+    if (categoria === "todas") {
+      mostrarProductos(todosLosProductos);
+    } else {
+      const filtrados = todosLosProductos.filter((p) => p.categoria === categoria);
+      mostrarProductos(filtrados);
+    }
+  }
+
+  const filtros = document.querySelectorAll(".filtro-cat");
+  filtros.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filtros.forEach((b) => {
+        b.classList.remove("bg-amber-400", "border-amber-600");
+        b.classList.add("bg-amber-200", "border-amber-300");
+      });
+      btn.classList.remove("bg-amber-200", "border-amber-300");
+      btn.classList.add("bg-amber-400", "border-amber-600");
+      filtrarPorCategoria(btn.dataset.cat);
+    });
+  });
+
+  let timeoutBusqueda;
+  buscador.addEventListener("input", () => {
+    clearTimeout(timeoutBusqueda);
+    timeoutBusqueda = setTimeout(async () => {
+      if (buscador.value.trim() === "") {
+        mostrarProductos(todosLosProductos);
+      } else {
+        const resultados = await buscarProductos(buscador.value);
+        mostrarProductos(resultados);
+      }
+    }, 300);
+  });
+
+  buscador.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      buscador.value = "";
+      buscador.blur();
+      mostrarProductos(todosLosProductos);
+    }
+  });
+
+  buscador.addEventListener("focus", () => {
+    buscador.style.borderColor = "#d97706";
+    buscador.style.boxShadow = "0 0 0 3px rgba(217,119,6,0.2)";
+  });
+
+  buscador.addEventListener("blur", () => {
+    buscador.style.borderColor = "#fbbf24";
+    buscador.style.boxShadow = "none";
+  });
+
+  contadorCarrito.addEventListener("dblclick", () => {
+    if (carrito.length === 0) {
+      mostrarToast("El carrito está vacío", "info");
+      return;
+    }
+    const itemsHTML = carrito.map((item) =>
+      `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0">
+        <span>${item.nombre} x${item.cantidad}</span>
+        <span>${(item.precio * item.cantidad).toFixed(2)} €</span>
+      </div>`
+    ).join("");
+    const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+    crearModal(
+      "Carrito de compra",
+      `${itemsHTML}<div style="text-align:right;font-size:1.3rem;font-weight:bold;margin-top:12px">Total: ${total.toFixed(2)} €</div>
+      <button id="btn-vaciar-carrito" class="w-full mt-4 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg">Vaciar carrito</button>`,
+      null
+    );
+    setTimeout(() => {
+      const btnVaciar = document.getElementById("btn-vaciar-carrito");
+      if (btnVaciar) {
+        btnVaciar.addEventListener("click", () => {
+          carrito = [];
+          actualizarContadorCarrito();
+          mostrarToast("Carrito vaciado", "info");
+          const overlay = document.getElementById("modal-overlay");
+          if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        });
+      }
+    }, 100);
+  });
+
+  cargarProductos();
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

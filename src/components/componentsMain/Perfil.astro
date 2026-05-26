@@ -1,0 +1,137 @@
+---
+import Auth from "../../scripts/auth";
+const auth = new Auth();
+const usuario = auth.obtenerUsuarioLogueado();
+---
+
+<div class="w-full px-4 py-6 max-w-2xl mx-auto">
+  <h3 class="text-3xl font-bold text-center mb-6">Mi Perfil</h3>
+
+  {usuario ? (
+    <div class="bg-white rounded-xl shadow-lg p-8 border border-amber-200">
+      <form id="formPerfil" class="space-y-4">
+        <div>
+          <label class="block font-bold text-lg mb-1">Usuario</label>
+          <input type="text" id="perfil-usuario" value={usuario.username} class="w-full p-2 border-2 rounded-lg bg-amber-50" readonly />
+        </div>
+        <div>
+          <label class="block font-bold text-lg mb-1">Email</label>
+          <input type="email" id="perfil-email" class="w-full p-2 border-2 rounded-lg" placeholder="Introduce tu email" />
+        </div>
+        <div>
+          <label class="block font-bold text-lg mb-1">Nueva Contraseña</label>
+          <input type="password" id="perfil-pass" class="w-full p-2 border-2 rounded-lg" placeholder="Dejar en blanco para no cambiar" />
+        </div>
+        <p id="mensajePerfil" class="text-red-500 font-bold"></p>
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg transition-colors">
+            Actualizar Perfil
+          </button>
+          <button type="button" id="btn-baja" class="px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-bold rounded-lg transition-colors">
+            Dar de Baja
+          </button>
+        </div>
+      </form>
+    </div>
+  ) : (
+    <div class="text-center text-xl text-gray-500 p-8">
+      <p>Debes iniciar sesión para ver tu perfil.</p>
+      <a href="/" class="text-amber-600 underline font-bold">Ir al inicio</a>
+    </div>
+  )}
+</div>
+
+<script>
+  import { mostrarToast } from "../../scripts/toast.js";
+  import { crearModal } from "../../scripts/modal.js";
+
+  const formPerfil = document.getElementById("formPerfil");
+  const inputEmail = document.getElementById("perfil-email");
+  const inputPass = document.getElementById("perfil-pass");
+  const mensajePerfil = document.getElementById("mensajePerfil");
+  const btnBaja = document.getElementById("btn-baja");
+
+  const sessionData = JSON.parse(sessionStorage.getItem("usuario") || "{}");
+  const username = sessionData.username;
+
+  if (username) {
+    const datosGuardados = localStorage.getItem(username);
+    if (datosGuardados) {
+      const userData = JSON.parse(datosGuardados);
+      if (inputEmail) inputEmail.value = userData.email || "";
+    }
+  }
+
+  formPerfil?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    mensajePerfil.textContent = "";
+
+    if (!username) {
+      mensajePerfil.textContent = "No hay sesión activa.";
+      return;
+    }
+
+    const datosGuardados = localStorage.getItem(username);
+    if (!datosGuardados) {
+      mensajePerfil.textContent = "Usuario no encontrado.";
+      return;
+    }
+
+    try {
+      const userData = JSON.parse(datosGuardados);
+      const email = inputEmail?.value.trim();
+      const pass = inputPass?.value.trim();
+
+      if (email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          mensajePerfil.textContent = "Email no válido.";
+          return;
+        }
+        userData.email = email;
+      }
+
+      if (pass) {
+        if (pass.length < 6) {
+          mensajePerfil.textContent = "La contraseña debe tener al menos 6 caracteres.";
+          return;
+        }
+        userData.contraseña = pass;
+      }
+
+      if (!email && !pass) {
+        mensajePerfil.textContent = "No hay cambios que guardar.";
+        return;
+      }
+
+      localStorage.setItem(username, JSON.stringify(userData));
+      mostrarToast("Perfil actualizado correctamente", "exito");
+      inputPass.value = "";
+    } catch (err) {
+      mensajePerfil.textContent = "Error al actualizar el perfil.";
+    }
+  });
+
+  btnBaja?.addEventListener("click", () => {
+    crearModal(
+      "Confirmar baja",
+      `<p class="text-red-600 font-bold">¿Estás seguro de que quieres darte de baja?</p>
+       <p class="mt-2">Se eliminarán todos tus datos y se cerrará la sesión.</p>`,
+      () => {
+        if (username) {
+          localStorage.removeItem(username);
+        }
+        sessionStorage.removeItem("usuario");
+        mostrarToast("Usuario dado de baja correctamente", "warning");
+        setTimeout(() => { window.location.href = "/"; }, 1000);
+      }
+    );
+  });
+
+  btnBaja?.addEventListener("mouseover", () => {
+    btnBaja.style.transform = "scale(1.03)";
+  });
+  btnBaja?.addEventListener("mouseout", () => {
+    btnBaja.style.transform = "scale(1)";
+  });
+</script>

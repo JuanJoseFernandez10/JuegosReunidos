@@ -1,0 +1,59 @@
+---
+import Principal from "./componentsMain/Principal.astro";
+import Juegos from "./componentsMain/Juegos.astro";
+import Tienda from "./componentsMain/Tienda.astro";
+import Admin from "./componentsMain/Admin.astro";
+
+const { usuario } = Astro.props;
+---
+
+<main class="w-full min-h-[80vh] flex flex-col items-center justify-center bg-amber-100">
+    <slot></slot>
+</main>
+
+<script>
+	const divPrincipal = document.getElementById("principal");
+	const divJuegos = document.getElementById("juegos");
+	const divTienda = document.getElementById("tienda");
+	const divAdmin = document.getElementById("admin");
+	const anclaPrincipal = document.getElementById("botonPrincipal");
+	const anclaJuegos = document.getElementById("botonJuegos");
+	const anclaTienda = document.getElementById("botonTienda");
+	const anclaAdmin = document.getElementById("botonAdmin");
+
+	function mostrarSeccion(mostrar, ocultar) {
+		mostrar.classList.remove("no-visible");
+		mostrar.classList.add("visible");
+		ocultar.forEach((el) => {
+			el?.classList.remove("visible");
+			el?.classList.add("no-visible");
+		});
+	}
+
+	anclaPrincipal?.addEventListener("click", (e) => {
+		e.preventDefault();
+		mostrarSeccion(divPrincipal, [divJuegos, divTienda, divAdmin]);
+	});
+
+	anclaJuegos?.addEventListener("click", (e) => {
+		e.preventDefault();
+		mostrarSeccion(divJuegos, [divPrincipal, divTienda, divAdmin]);
+	});
+
+	anclaTienda?.addEventListener("click", (e) => {
+		e.preventDefault();
+		mostrarSeccion(divTienda, [divPrincipal, divJuegos, divAdmin]);
+	});
+
+	anclaAdmin?.addEventListener("click", (e) => {
+		e.preventDefault();
+		if (divAdmin) {
+			if (divAdmin.classList.contains("no-visible")) {
+				mostrarSeccion(divAdmin, [divPrincipal, divJuegos, divTienda]);
+			} else {
+				divAdmin.classList.remove("visible");
+				divAdmin.classList.add("no-visible");
+			}
+		}
+	});
+</script>

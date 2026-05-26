@@ -1,0 +1,91 @@
+<div class="flex flex-col items-center w-full h-full mt-5 mb-5 justify-center">
+    <h1 class="mb-10 font-extrabold text-4xl text-amber-800">Registro de Usuario</h1>
+    <form action="" id="formRegistro" class="flex flex-col gap-4 px-12 py-8 bg-amber-200 rounded-md w text-2xl text-amber-950 font-bold font-mono justify-baseline" method="post">
+        <div class="inputsReg">
+            <label for="usuario-reg">Usuario:</label>
+            <input type="text" class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1 w-56" name="usuario" id="usuario-reg">
+        </div>
+        <div class="inputsReg">
+            <label for="edad-reg">Edad:</label>
+            <input type="number" pattern="[0-9]*" min="0" max="120" class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1 w-56" name="edad" id="edad-reg">
+        </div>
+        <div class="inputsReg">
+            <label for="email-reg">Email:</label>
+            <input type="email" class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1 w-56" name="email" id="email-reg">
+        </div>
+        <div class="inputsReg">
+            <label for="contraseña-reg">Contraseña</label>
+            <input type="password" class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1 w-56" name="contraseña" id="contraseña-reg">
+        </div>
+        <div class="inputsReg">
+            <label for="fecha-reg">Fecha de Nacimiento:</label>
+            <input 
+            type="date" 
+            class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1 w-56" 
+            name="fechaNacimiento" 
+            min="1920-01-01"
+            id="fecha-reg"
+            >
+        </div>
+        <div class="inputsReg">
+            <label for="gustos-reg">Gustos </label>
+            <div class="flex flex-col gap-1">
+                <div>
+                    <input type="checkbox" name="gustos"  value="deportes"> Deportes
+                    <input type="checkbox" name="gustos"  value="musica"> Música
+                </div>
+                <div>
+                    <input type="checkbox" name="gustos"  value="cine"> Cine
+                    <input type="checkbox" name="gustos"  value="tecnologia"> Tecnología
+                </div>
+                <div>
+                    <input type="checkbox" name="gustos"  value="lectura"> Lectura
+                    <input type="checkbox" name="gustos"  value="viajes"> Viajes
+                </div>
+            </div>
+        </div>
+        <div class="inputsReg">
+            <label>Nacionalidad:</label>
+            <select name="nacionalidad" id="nacionalidad-reg">
+                <option value="españa">España</option>
+                <option value="francia">Francia</option>
+                <option value="italia">Italia</option>
+                <option value="alemania">Alemania</option>
+                <option value="estados unidos">Estados Unidos</option>
+                <option value="reino unido">Reino Unido</option>
+                <option value="canada">Canada</option>
+                <option value="australia">Australia</option>
+                <option value="otro">Otro</option>
+            </select>
+        </div>
+        <div class="inputsReg">
+            <label>¿Eres Administrador?</label>
+            <input type="radio" name="esAdmin"  value="true"> Si
+            <input type="radio" name="esAdmin"  value="false"> No
+        </div>
+        
+        <p id="mensajeErrorReg" class="text-red-500 text-2xl"></p>
+
+        <input type="submit" class="mt-2 cursor-pointer bg-amber-400 border-2 w-40 self-center border-amber-900 rounded-md" value="Registrarse">
+        <p class="mt-4 pb-2">Registrate aqui, <a href="#" class="text-amber-600" id="ancla-registro">¿Tienes cuenta?</a></p>
+    </form>
+</div>
+
+<script src="/src/scripts/Login-Register/validacionRegister.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const inputFecha = document.getElementById("fecha-reg") as HTMLInputElement;
+        const inputEdad = document.getElementById("edad-reg") as HTMLInputElement;
+
+        const hoy = new Date().toISOString().split("T")[0];
+        inputFecha.max = hoy;
+
+        inputEdad.addEventListener("input", () => {
+            let edad = parseInt(inputEdad.value);
+
+            if (edad > 120) {
+                inputEdad.value = "120";
+            }
+        });
+    });
+</script>

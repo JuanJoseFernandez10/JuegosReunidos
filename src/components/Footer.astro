@@ -1,0 +1,21 @@
+---
+const { usuario } = Astro.props;
+---
+
+<footer class="w-full">
+    <section class="w-full bg-amber-300 flex flex-col py-5 border-3 border-amber-200">
+        <div class="opacity-60">
+            <div class="flex flex-row justify-between px-10">
+                <img class="imagenes" src="/assets/sponsors/porsche.png" alt="Logo de Porsche">
+                <img class="imagenes" src="/assets/sponsors/kawasaki.png" alt="Logo de Kawasaki">
+                <img class="imagenes" src="/assets/sponsors/asus.png" alt="Logo de Asus">
+                <img class="imagenes" src="/assets/sponsors/hp.png" alt="Logo  de HP">
+                <img class="imagenes" src="/assets/sponsors/ktm.png" alt="Logo de KTM">
+            </div>
+        </div>
+        <div class="self-center text-center pt-6 font-bold font-mono opacity-60">   
+            <p>Copyright &copy;</p>
+            <p>Si quieres contactar con nosotros <a href="/contacto" class="text-amber-900 hover:underline hover:text-amber-700 hover:text-shadow-amber-600">Pulsa aqui</a></p>
+        </div>
+    </section>
+</footer>

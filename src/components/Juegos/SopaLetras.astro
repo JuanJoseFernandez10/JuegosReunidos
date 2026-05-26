@@ -1,0 +1,177 @@
+<div>
+    <h1>Sopa de Letras</h1>
+    <h3 id="subtitulo"></h3>
+    <hr/>
+    <div class="contenedor">
+        <input type="button" id="botonEnv" class="border" value="Escribir palabra"/>
+        <input type="button" id="botonGen" class="border mx-5" value="Generar Tabla"/>
+        <input type="button" id="botonRes" class="border" value="Reiniciar"/>
+        <div>
+            <table id="tabla" class="w-full text-center border-collapse border-2 border-black text-2xl font-bold font-mono">
+
+            </table>
+        </div>
+    </div>
+    <hr>
+</div>
+
+<script>
+    const tabla = document.getElementById("tabla");
+    const botonEscribir = document.getElementById("botonEnv");
+    const botonReset = document.getElementById("botonRes");
+    const botonGenerar = document.getElementById("botonGen");
+    const subtitulo = document.getElementById("subtitulo");
+
+    if (!tabla || !botonEscribir || !botonReset || !botonGenerar || !subtitulo) {
+        console.error("No se pudieron encontrar todos los elementos del DOM");
+    }
+
+    let columnas = 0;
+    let filas = 0;
+
+    let valido = false;
+    do {
+        const colInput = prompt("Dime cuántas columnas va a tener la sopa de letras (>=3)");
+        const filInput = prompt("Dime cuántas filas va a tener la sopa de letras (>=3)");
+
+        if (colInput === null || filInput === null) {
+            alert("Debes introducir valores para continuar.");
+            continue;
+        }
+
+        columnas = parseInt(colInput, 10);
+        filas = parseInt(filInput, 10);
+
+        if (columnas >= 3 && filas >= 3) {
+            valido = true;
+        } else {
+            alert("Introduce números válidos >= 3 para columnas y filas.");
+        }
+    } while (!valido)
+
+    imprimirTabla(columnas, filas);
+
+    botonEscribir.addEventListener('click', añadirPalabra);
+    botonReset.addEventListener('click', () => imprimirTabla(columnas, filas));
+    botonGenerar.addEventListener('click', generarTabla);
+
+    botonEscribir.addEventListener("mouseover", () => { botonEscribir.style.backgroundColor = "#fbbf24"; });
+    botonEscribir.addEventListener("mouseout", () => { botonEscribir.style.backgroundColor = ""; });
+    botonGenerar.addEventListener("mouseover", () => { botonGenerar.style.backgroundColor = "#fbbf24"; });
+    botonGenerar.addEventListener("mouseout", () => { botonGenerar.style.backgroundColor = ""; });
+    botonReset.addEventListener("mouseover", () => { botonReset.style.backgroundColor = "#fbbf24"; });
+    botonReset.addEventListener("mouseout", () => { botonReset.style.backgroundColor = ""; });
+
+    botonEscribir.addEventListener("dblclick", () => {
+        alert("Modo edición avanzada: haz clic simple para añadir palabra normalmente.");
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "r" || e.key === "R") {
+            imprimirTabla(columnas, filas);
+        }
+    });
+
+    document.addEventListener("keyup", (e) => {
+        if (e.key === "g" || e.key === "G") {
+            generarTabla();
+        }
+    });
+
+    function imprimirTabla(col, fil) {
+        let contenido = "";
+        for (let i = 0; i < fil; i++) {
+            contenido += "<tr>";
+            for (let j = 0; j < col; j++) {
+                contenido += "<td>?</td>";
+            }
+            contenido += "</tr>";
+        }
+        tabla.innerHTML = contenido;
+        subtitulo.innerText = `Tabla de ${filas} x ${columnas}`;
+    }
+
+    function añadirPalabra() {
+        let palabra = prompt("Dime qué palabra quieres añadir");
+        while (palabra == null || palabra.length === 0) {
+            palabra = prompt("Escribe una palabra por favor, no puede estar vacía");
+        }
+
+        const letras = palabra.split("");
+
+        let direccion = prompt("Dime en qué dirección quieres que vaya: |derecha|izquierda|arriba|abajo|");
+
+        switch (direccion) {
+            case "derecha":
+                introducirPalabraDerecha(letras);
+                break;
+            case "izquierda":
+                alert("No está implementado aún");
+                break;
+            case "arriba":
+                alert("No está implementado aún");
+                break;
+            case "abajo":
+                alert("No está implementado aún");
+                break;
+            default:
+                alert("Escribe una opción correcta.")
+                break;
+        }
+    }
+
+    function introducirPalabraDerecha(letras) {
+        const colInput = prompt(`Dime en qué columna quieres que empiece (1...${columnas})`);
+        const filInput = prompt(`Dime en qué fila quieres que empiece (1...${filas})`);
+
+        if (colInput === null || filInput === null) {
+            alert("Debes introducir valores para continuar.");
+            return;
+        }
+
+        let col = parseInt(colInput, 10) - 1;
+        let fil = parseInt(filInput, 10) - 1;
+
+        if (col < 0 || col >= columnas || fil < 0 || fil >= filas) {
+            alert("Posición fuera de rango.");
+            return;
+        }
+
+        if (col + letras.length > columnas) {
+            alert("La palabra no cabe hacia la derecha desde esa columna.");
+            return;
+        }
+        let filasTabla = tabla.getElementsByTagName("tr");
+        let colsTablas = filasTabla[fil].getElementsByTagName("td");
+        for (let i = 0; i < letras.length; i++) {
+            colsTablas[col + i].innerText = letras[i].toUpperCase();
+        }
+    }
+
+    function generarTabla() {
+        let filasTabla = tabla.getElementsByTagName("tr");
+
+        for (let i = 0; i < filasTabla.length; i++) {
+            let colsTablas = filasTabla[i].getElementsByTagName("td");
+
+            for (let j = 0; j < colsTablas.length; j++) {
+                if (colsTablas[j].innerText === "?" || colsTablas[j].innerText.trim() === "") {
+                    colsTablas[j].innerText = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    table, td{
+        border: 3px solid black;
+    }
+    td{
+        padding: 8px 14px;
+    }
+    div{
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+</style>

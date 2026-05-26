@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "nombre": "Camiseta Juegos Reunidos",
+    "precio": 19.99,
+    "categoria": "ropa",
+    "imagen": "/assets/Tienda/camiseta1.webp",
+    "descripcion": "Camiseta oficial de Juegos Reunidos"
+  },
+  {
+    "id": 2,
+    "nombre": "Camiseta Retro",
+    "precio": 24.99,
+    "categoria": "ropa",
+    "imagen": "/assets/Tienda/camiseta2.webp",
+    "descripcion": "Camiseta de estilo retro con logo clásico"
+  },
+  {
+    "id": 3,
+    "nombre": "Camiseta Edición Limitada",
+    "precio": 29.99,
+    "categoria": "ropa",
+    "imagen": "/assets/Tienda/camiseta3.webp",
+    "descripcion": "Edición limitada con diseño exclusivo"
+  },
+  {
+    "id": 4,
+    "nombre": "Sudadera Juegos Reunidos",
+    "precio": 39.99,
+    "categoria": "ropa",
+    "imagen": "/assets/Tienda/camiseta4.webp",
+    "descripcion": "Sudadera cómoda con el logo bordado"
+  },
+  {
+    "id": 5,
+    "nombre": "Póster Coleccionable",
+    "precio": 9.99,
+    "categoria": "coleccionables",
+    "imagen": "/assets/Tienda/imagen5.webp",
+    "descripcion": "Póster de la colección Juegos Reunidos"
+  },
+  {
+    "id": 6,
+    "nombre": "Pack de Pegatinas",
+    "precio": 4.99,
+    "categoria": "coleccionables",
+    "imagen": "/assets/Tienda/imagen5.webp",
+    "descripcion": "Pack de 10 pegatinas exclusivas"
+  },
+  {
+    "id": 7,
+    "nombre": "Taza Oficial",
+    "precio": 14.99,
+    "categoria": "hogar",
+    "imagen": "/assets/Tienda/camiseta1.webp",
+    "descripcion": "Taza de cerámica con diseño serigrafiado"
+  },
+  {
+    "id": 8,
+    "nombre": "Gorra Juegos Reunidos",
+    "precio": 17.99,
+    "categoria": "ropa",
+    "imagen": "/assets/Tienda/camiseta2.webp",
+    "descripcion": "Gorra ajustable con logo bordado"
+  }
+]

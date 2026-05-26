@@ -1,0 +1,18 @@
+<div class="flex flex-col items-center w-full h-full mt-5 justify-center">
+    <h1 class="mb-10 font-extrabold text-4xl text-amber-800">Inicio de Sesion</h1>
+    <form action="" id="formLogin" class="flex flex-col gap-4 px-12 py-8 bg-amber-200 rounded-md w text-2xl text-amber-950 font-bold font-mono" method="post">
+        <div class="flex flex-row justify-between">
+            <label for="usuario-login">Usuario:</label>
+            <input type="text" class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1" name="usuario" id="usuario-login">
+        </div>
+        <div class="flex flex-row gap-4 justify-between">
+            <label for="contraseña-login">Contraseña:</label>
+            <input type="password" class="border-2 rounded-lg bg-amber-100 text-xl text-amber-950 p-1" name="contraseña" id="contraseña-login">
+        </div>
+        <p id="mensajeErrorLogin" style="color: red; height: 24px; margin: 8px 0;"></p>
+        <input type="submit" class="mt-2 cursor-pointer bg-amber-400 border-2 w-50 self-center border-amber-900 rounded-md" value="Iniciar Sesion">
+        <p class="mt-4 pb-2">Inicia sesion aqui, <a href="#" id="ancla-login" class="text-amber-600">¿No tienes cuenta?</a></p>
+    </form>
+</div>
+
+<script src="/src/scripts/Login-Register/validacionLogin.js"></script>

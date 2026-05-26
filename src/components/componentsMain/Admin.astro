@@ -1,0 +1,304 @@
+---
+---
+
+<div class="w-full px-4 py-6">
+  <h3 class="text-3xl font-bold text-center mb-6">Panel de Administración</h3>
+
+  <div class="flex gap-4 justify-center mb-6">
+    <button id="btn-cargar-usuarios" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors">
+      Cargar Usuarios (AJAX)
+    </button>
+    <button id="btn-agregar-usuario" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-colors">
+      Añadir Usuario
+    </button>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table id="tabla-usuarios" class="w-full border-collapse bg-white rounded-lg shadow-lg">
+      <thead>
+        <tr class="bg-amber-500 text-white">
+          <th class="p-3 text-left">ID</th>
+          <th class="p-3 text-left">Usuario</th>
+          <th class="p-3 text-left">Email</th>
+          <th class="p-3 text-left">Rol</th>
+          <th class="p-3 text-left">Estado</th>
+          <th class="p-3 text-left">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla-usuarios">
+        <tr><td colspan="6" class="p-6 text-center text-gray-500">Haz clic en "Cargar Usuarios" para ver los datos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-10 p-6 bg-white rounded-lg shadow-lg">
+    <h4 class="text-xl font-bold mb-4">Gráfico de Productos por Categoría</h4>
+    <div class="flex justify-center">
+      <canvas id="chart-categorias" width="400" height="250" class="border border-gray-200 rounded-lg"></canvas>
+    </div>
+    <div class="flex gap-2 justify-center mt-3 text-sm" id="chart-leyenda"></div>
+  </div>
+
+  <div id="demo-dom" class="mt-10 p-6 bg-white rounded-lg shadow-lg">
+    <h4 class="text-xl font-bold mb-4">Demostración de Manipulación del DOM</h4>
+    <div class="flex gap-3 flex-wrap mb-4">
+      <button id="btn-crear-elemento" class="px-4 py-2 bg-purple-600 text-white rounded-lg">createElement + appendChild</button>
+      <button id="btn-insertar-antes" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">insertBefore</button>
+      <button id="btn-remover" class="px-4 py-2 bg-red-600 text-white rounded-lg">removeChild + remove</button>
+      <button id="btn-toggle" class="px-4 py-2 bg-teal-600 text-white rounded-lg">classList.toggle</button>
+      <button id="btn-navegar" class="px-4 py-2 bg-pink-600 text-white rounded-lg">parentNode / children</button>
+      <button id="btn-classname" class="px-4 py-2 bg-orange-600 text-white rounded-lg">getElementsByClassName</button>
+    </div>
+    <div id="demo-contenedor" class="flex flex-wrap gap-3 p-4 bg-gray-100 rounded-lg min-h-[100px] items-center">
+      <span class="demo-item px-3 py-1 bg-amber-200 rounded">Elemento 1</span>
+      <span class="demo-item px-3 py-1 bg-amber-200 rounded">Elemento 2</span>
+      <span class="demo-item px-3 py-1 bg-amber-200 rounded">Elemento 3</span>
+    </div>
+    <p id="demo-mensaje" class="mt-3 text-sm text-gray-600"></p>
+  </div>
+</div>
+
+<script>
+  import { obtenerUsuarios } from "../../scripts/api.js";
+  import { mostrarToast } from "../../scripts/toast.js";
+  import { crearModal } from "../../scripts/modal.js";
+
+  const tbody = document.getElementById("cuerpo-tabla-usuarios");
+  const btnCargar = document.getElementById("btn-cargar-usuarios");
+  const btnAgregar = document.getElementById("btn-agregar-usuario");
+  let usuariosData = [];
+
+  async function cargarUsuarios() {
+    try {
+      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center">Cargando...</td></tr>`;
+      const usuarios = await obtenerUsuarios();
+      usuariosData = usuarios;
+      renderizarUsuarios(usuarios);
+      mostrarToast(`${usuarios.length} usuarios cargados desde JSON`, "exito");
+    } catch (error) {
+      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-red-500">Error al cargar usuarios</td></tr>`;
+      mostrarToast("Error al cargar usuarios", "error");
+    }
+  }
+
+  function renderizarUsuarios(usuarios) {
+    tbody.innerHTML = "";
+    usuarios.forEach((usuario) => {
+      const fila = document.createElement("tr");
+      fila.className = "border-b hover:bg-amber-50 transition-colors";
+      fila.dataset.id = usuario.id;
+
+      fila.innerHTML = `
+        <td class="p-3">${usuario.id}</td>
+        <td class="p-3 font-medium">${usuario.username}</td>
+        <td class="p-3">${usuario.email}</td>
+        <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${usuario.rol === 'admin' ? 'bg-purple-200 text-purple-800' : 'bg-blue-200 text-blue-800'}">${usuario.rol}</span></td>
+        <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${usuario.activo ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'}">${usuario.activo ? 'Activo' : 'Inactivo'}</span></td>
+        <td class="p-3 flex gap-2">
+          <button class="btn-editar px-3 py-1 bg-amber-500 text-white rounded text-sm hover:bg-amber-600">Editar</button>
+          <button class="btn-eliminar px-3 py-1 bg-red-500 text-white rounded text-sm hover:bg-red-600">Eliminar</button>
+        </td>
+      `;
+
+      const btnEliminar = fila.querySelector(".btn-eliminar");
+      btnEliminar.addEventListener("click", () => {
+        crearModal(
+          "Confirmar eliminación",
+          `<p>¿Estás seguro de que quieres eliminar a <strong>${usuario.username}</strong>?</p>`,
+          () => {
+            usuariosData = usuariosData.filter((u) => u.id !== usuario.id);
+            renderizarUsuarios(usuariosData);
+            mostrarToast(`Usuario ${usuario.username} eliminado`, "warning");
+          }
+        );
+      });
+
+      const btnEditar = fila.querySelector(".btn-editar");
+      btnEditar.addEventListener("click", () => {
+        crearModal(
+          `Editando: ${usuario.username}`,
+          `<label>Email:</label><input type="email" id="edit-email" value="${usuario.email}" class="w-full p-2 border rounded mt-1 mb-3">
+           <label>Rol:</label>
+           <select id="edit-rol" class="w-full p-2 border rounded mt-1">
+             <option value="usuario" ${usuario.rol === 'usuario' ? 'selected' : ''}>Usuario</option>
+             <option value="admin" ${usuario.rol === 'admin' ? 'selected' : ''}>Admin</option>
+           </select>`,
+          () => {
+            const nuevoEmail = document.getElementById("edit-email").value;
+            const nuevoRol = document.getElementById("edit-rol").value;
+            const usuarioEditado = usuariosData.find((u) => u.id === usuario.id);
+            if (usuarioEditado) {
+              usuarioEditado.email = nuevoEmail;
+              usuarioEditado.rol = nuevoRol;
+              renderizarUsuarios(usuariosData);
+              mostrarToast(`Usuario ${usuario.username} actualizado`, "exito");
+            }
+          }
+        );
+      });
+
+      tbody.appendChild(fila);
+    });
+  }
+
+  btnCargar.addEventListener("click", cargarUsuarios);
+
+  btnCargar.addEventListener("mouseover", () => {
+    btnCargar.style.transform = "scale(1.05)";
+  });
+  btnCargar.addEventListener("mouseout", () => {
+    btnCargar.style.transform = "scale(1)";
+  });
+
+  btnAgregar.addEventListener("click", () => {
+    crearModal(
+      "Añadir Usuario",
+      `<label>Usuario:</label><input type="text" id="nuevo-usuario" class="w-full p-2 border rounded mt-1 mb-3">
+       <label>Email:</label><input type="email" id="nuevo-email" class="w-full p-2 border rounded mt-1 mb-3">
+       <label>Rol:</label>
+       <select id="nuevo-rol" class="w-full p-2 border rounded mt-1">
+         <option value="usuario">Usuario</option>
+         <option value="admin">Admin</option>
+       </select>`,
+      () => {
+        const username = document.getElementById("nuevo-usuario").value.trim();
+        const email = document.getElementById("nuevo-email").value.trim();
+        const rol = document.getElementById("nuevo-rol").value;
+        if (!username || !email) {
+          mostrarToast("Todos los campos son obligatorios", "error");
+          return;
+        }
+        const nuevoId = usuariosData.length > 0 ? Math.max(...usuariosData.map((u) => u.id)) + 1 : 1;
+        usuariosData.push({ id: nuevoId, username, email, rol, activo: true });
+        renderizarUsuarios(usuariosData);
+        mostrarToast(`Usuario ${username} añadido correctamente`, "exito");
+      }
+    );
+  });
+
+  const demoContenedor = document.getElementById("demo-contenedor");
+  const demoSpan = document.getElementById("demo-mensaje");
+
+  document.getElementById("btn-crear-elemento").addEventListener("click", () => {
+    const nuevo = document.createElement("span");
+    nuevo.className = "demo-item px-3 py-1 bg-green-200 rounded";
+    nuevo.textContent = `Nuevo ${Date.now() % 1000}`;
+    demoContenedor.appendChild(nuevo);
+    demoSpan.textContent = `Creado y añadido: "${nuevo.textContent}" usando createElement + appendChild`;
+  });
+
+  document.getElementById("btn-insertar-antes").addEventListener("click", () => {
+    const primero = demoContenedor.querySelector(".demo-item");
+    if (primero) {
+      const nuevo = document.createElement("span");
+      nuevo.className = "demo-item px-3 py-1 bg-indigo-200 rounded";
+      nuevo.textContent = `Insertado ${Date.now() % 1000}`;
+      demoContenedor.insertBefore(nuevo, primero);
+      demoSpan.textContent = `Insertado "${nuevo.textContent}" antes del primer elemento usando insertBefore`;
+    }
+  });
+
+  document.getElementById("btn-remover").addEventListener("click", () => {
+    const items = demoContenedor.querySelectorAll(".demo-item");
+    if (items.length > 0) {
+      const ultimo = items[items.length - 1];
+      const nombre = ultimo.textContent;
+      demoContenedor.removeChild(ultimo);
+      demoSpan.textContent = `Eliminado "${nombre}" con removeChild. Elementos restantes: ${demoContenedor.children.length}`;
+    } else {
+      demoSpan.textContent = "No hay elementos para eliminar. Usa createElement primero.";
+    }
+  });
+
+  document.getElementById("btn-toggle").addEventListener("click", () => {
+    demoContenedor.classList.toggle("bg-yellow-100");
+    demoSpan.textContent = demoContenedor.classList.contains("bg-yellow-100")
+      ? "classList.toggle: fondo amarillo activado"
+      : "classList.toggle: fondo amarillo desactivado";
+  });
+
+  document.getElementById("btn-classname").addEventListener("click", () => {
+    const items = document.getElementsByClassName("demo-item");
+    demoSpan.textContent = `getElementsByClassName encontró ${items.length} elementos con clase "demo-item": ${Array.from(items).map((el) => el.textContent).join(", ")}`;
+  });
+
+  document.getElementById("btn-navegar").addEventListener("click", () => {
+    const primero = demoContenedor.querySelector(".demo-item");
+    if (primero) {
+      const padre = primero.parentNode;
+      const hijos = padre.children;
+      const prev = primero.previousElementSibling;
+      const next = primero.nextElementSibling;
+      demoSpan.textContent = `parentNode: ${padre.id} | children: ${hijos.length} | prevSibling: ${prev?.textContent || "ninguno"} | nextSibling: ${next?.textContent || "ninguno"}`;
+    }
+  });
+
+  fetch("/data/productos.json")
+    .then((res) => res.json())
+    .then((productos) => {
+      const categorias = {};
+      productos.forEach((p) => {
+        categorias[p.categoria] = (categorias[p.categoria] || 0) + 1;
+      });
+
+      const canvas = document.getElementById("chart-categorias");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const colores = ["#f59e0b", "#8b5cf6", "#10b981", "#ef4444", "#3b82f6"];
+      const labels = Object.keys(categorias);
+      const valores = Object.values(categorias);
+      const total = valores.reduce((a, b) => a + b, 0);
+
+      let anguloInicio = 0;
+      const centroX = 200, centroY = 125, radio = 100;
+
+      labels.forEach((label, i) => {
+        const fraccion = valores[i] / total;
+        const anguloFin = anguloInicio + fraccion * Math.PI * 2;
+
+        ctx.beginPath();
+        ctx.moveTo(centroX, centroY);
+        ctx.arc(centroX, centroY, radio, anguloInicio, anguloFin);
+        ctx.closePath();
+        ctx.fillStyle = colores[i % colores.length];
+        ctx.fill();
+
+        const anguloMedio = anguloInicio + (anguloFin - anguloInicio) / 2;
+        const etiquetaX = centroX + Math.cos(anguloMedio) * (radio * 0.65);
+        const etiquetaY = centroY + Math.sin(anguloMedio) * (radio * 0.65);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(valores[i], etiquetaX, etiquetaY);
+
+        anguloInicio = anguloFin;
+      });
+
+      const leyenda = document.getElementById("chart-leyenda");
+      if (leyenda) {
+        leyenda.innerHTML = labels
+          .map(
+            (l, i) =>
+              `<span class="px-3 py-1 rounded-full text-white font-bold" style="background:${colores[i % colores.length]}">${l} (${valores[i]})</span>`
+          )
+          .join("");
+      }
+    })
+    .catch(() => {
+      const leyenda = document.getElementById("chart-leyenda");
+      if (leyenda) leyenda.innerHTML = "<span class='text-red-500'>Error al cargar datos del gráfico</span>";
+    });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "u" || e.key === "U") {
+      cargarUsuarios();
+    }
+  });
+
+  document.addEventListener("keyup", (e) => {
+    if (e.key === "h" || e.key === "H") {
+      mostrarToast("Atajo de teclado: has pulsado H", "info");
+    }
+  });
+</script>

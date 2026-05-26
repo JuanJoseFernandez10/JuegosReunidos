@@ -1,0 +1,351 @@
+<div id="calculadora">
+  <div id="marca">
+    <div id="encencido"></div>
+    <p>Casio</p>
+  </div>
+  <div id="pantalla">
+    <p id="display">0</p>
+  </div>
+  <div class="fila" id="fila1">
+    <div id="botonEXT"><button type="button" class="calc-btn">EXT</button></div>
+    <div id="botonSQRT"><button type="button" class="calc-btn">&Sqrt;</button></div>
+    <div id="botonMult"><button type="button" class="calc-btn">X</button></div>
+    <div id="botonDiv"><button type="button" class="calc-btn">&divide;</button></div>
+  </div>
+  <div class="fila" id="fila2">
+    <div id="botonMinus"><button type="button" class="calc-btn">&minus;</button></div>
+    <div id="boton9"><button type="button" class="calc-btn">9</button></div>
+    <div id="boton8"><button type="button" class="calc-btn">8</button></div>
+    <div id="boton7"><button type="button" class="calc-btn">7</button></div>
+  </div>
+  <div class="fila" id="fila3">
+    <div id="botonPlus"><button type="button" class="calc-btn">&plus;</button></div>
+    <div id="boton6"><button type="button" class="calc-btn">6</button></div>
+    <div id="boton5"><button type="button" class="calc-btn">5</button></div>
+    <div id="boton4"><button type="button" class="calc-btn">4</button></div>
+  </div>
+  <div class="fila" id="fila4">
+    <div id="botonC"><button type="button" class="calc-btn">AC</button></div>
+    <div id="boton3"><button type="button" class="calc-btn">3</button></div>
+    <div id="boton2"><button type="button" class="calc-btn">2</button></div>
+    <div id="boton1"><button type="button" class="calc-btn">1</button></div>
+  </div>
+  <div class="fila" id="fila5">
+    <div id="botonRes"><button type="button" class="calc-btn">=</button></div>
+    <div id="botonDEL"><button type="button" class="calc-btn">DEL</button></div>
+    <div id="botonPunto"><button type="button" class="calc-btn">.</button></div>
+    <div id="boton0"><button type="button" class="calc-btn">0</button></div>
+  </div>
+  <div class="fila" id="filaEXT">
+    <div id="botonLOG"><button type="button" class="calc-btn">LOG</button></div>
+    <div id="botonLN"><button type="button" class="calc-btn">LN</button></div>
+    <div id="botonParentesisIzq"><button type="button" class="calc-btn">(</button></div>
+    <div id="botonParentesisDch"><button type="button" class="calc-btn">)</button></div>
+  </div>
+</div>
+
+<style>
+  button {
+    width: 95%;
+    height: 70%;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #e2e8f0;
+    border: 1px solid #bac8d9;
+    color: #2d3748;
+    font-weight: 600;
+    font-size: 1.8rem;
+    transition: all 0.5s;
+  }
+  button:hover {
+    background-color: #cbd5e1;
+    border: 2px solid #94a3b8;
+    transform: translateY(-1px);
+  }
+
+  #calculadora {
+    display: grid;
+    height: 70vh;
+    width: 50vw;
+    padding: 20px 10px;
+    border: 5px solid #94a3b8;
+    border-radius: 16px;
+    background-color: #f8fafc;
+    justify-self: center;
+    grid-template-areas:
+      "marca"
+      "pantalla"
+      "filaEXT"
+      "fila1"
+      "fila2"
+      "fila3"
+      "fila4"
+      "fila5";
+    grid-template-rows: 10px 80px 1fr 1fr 1fr 1fr 1fr 1fr;
+  }
+
+  #marca {
+    grid-area: marca;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+    margin-left: 12px;
+  }
+  #marca #encencido {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: red;
+    animation: encendido 2s infinite ease-in-out;
+  }
+  #marca p {
+    color: #475569;
+    font-weight: 600;
+    font-style: italic;
+  }
+  @keyframes encendido {
+    0%,
+    100% {
+      background-color: rgb(151, 239, 143);
+    }
+    50% {
+      background-color: rgb(35, 192, 35);
+    }
+  }
+
+  #pantalla {
+    grid-area: pantalla;
+    width: 95%;
+    height: 100%;
+    justify-self: center;
+    border: 1.5px solid #94a3b8;
+    border-radius: 12px;
+    background-color: #e2e8f0;
+    text-align: end;
+    align-items: end;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  #pantalla p {
+    font-weight: bolder;
+    font-size: 3.5rem;
+    color: #475569;
+    margin: 0 10px 10px 0;
+  }
+
+  .fila {
+    width: 90%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr;
+    justify-self: center;
+    gap: 12px;
+    margin-top: 20px;
+    direction: rtl;
+  }
+  #fila1 { grid-area: fila1; }
+  #fila2 { grid-area: fila2; }
+  #fila3 { grid-area: fila3; }
+  #fila4 { grid-area: fila4; }
+  #fila5 { grid-area: fila5; }
+  #filaEXT {
+    grid-area: filaEXT;
+    display: none;
+    direction: ltr;
+  }
+  #filaEXT.visible {
+    display: grid;
+  }
+</style>
+
+<script>
+  const display = document.getElementById("display");
+  let operacion = "";
+  let resultadoMostrado = false;
+
+  const botonEXT = document.getElementById("botonEXT");
+  const filaExtra = document.getElementById("filaEXT");
+  if (botonEXT && filaExtra) {
+    botonEXT.addEventListener("click", () => {
+      filaExtra.classList.toggle("visible");
+    });
+  }
+
+  function actualizarDisplay(valor) {
+    display.textContent = valor || "0";
+  }
+
+  function obtenerOperador(texto) {
+    const mapa = { X: "*", "÷": "/", "−": "-", "+": "+", "×": "*" };
+    return mapa[texto] || texto;
+  }
+
+  function manejarClick(e) {
+    let boton = e.target.closest("button");
+    if (!boton) return;
+    const texto = boton.textContent.trim();
+
+    if (resultadoMostrado && !["+", "−", "X", "÷", "*", "/", "-", "+", "=", "AC", "DEL"].includes(texto)) {
+      operacion = "";
+      resultadoMostrado = false;
+    }
+
+    if (texto === "AC") {
+      operacion = "";
+      actualizarDisplay("0");
+      resultadoMostrado = false;
+      return;
+    }
+
+    if (texto === "DEL") {
+      operacion = operacion.slice(0, -1);
+      actualizarDisplay(operacion || "0");
+      return;
+    }
+
+    if (texto === "=") {
+      try {
+        const resultado = Function('"use strict"; return (' + operacion + ')')();
+        if (typeof resultado === "number" && !isFinite(resultado)) throw new Error("Math error");
+        operacion = String(Number.isInteger(resultado) ? resultado : parseFloat(resultado.toFixed(10)));
+        actualizarDisplay(operacion);
+        resultadoMostrado = true;
+      } catch {
+        actualizarDisplay("Error");
+        operacion = "";
+        setTimeout(() => actualizarDisplay("0"), 1000);
+      }
+      return;
+    }
+
+    if (texto === "√" || texto === "SQRT") {
+      try {
+        const val = parseFloat(operacion) || 0;
+        if (val < 0) throw new Error("Raíz negativa");
+        operacion = String(Math.sqrt(val));
+        actualizarDisplay(operacion);
+        resultadoMostrado = true;
+      } catch {
+        actualizarDisplay("Error");
+      }
+      return;
+    }
+
+    if (texto === "LOG") {
+      const val = parseFloat(operacion) || 0;
+      if (val <= 0) {
+        actualizarDisplay("Error");
+        return;
+      }
+      operacion = String(Math.log10(val));
+      actualizarDisplay(operacion);
+      resultadoMostrado = true;
+      return;
+    }
+
+    if (texto === "LN") {
+      const val = parseFloat(operacion) || 0;
+      if (val <= 0) {
+        actualizarDisplay("Error");
+        return;
+      }
+      operacion = String(Math.log(val));
+      actualizarDisplay(operacion);
+      resultadoMostrado = true;
+      return;
+    }
+
+    if (texto === "+" || texto === "−" || texto === "X" || texto === "÷") {
+      if (resultadoMostrado) resultadoMostrado = false;
+      const op = obtenerOperador(texto);
+      const ultimo = operacion.slice(-1);
+      if (["+", "-", "*", "/"].includes(ultimo)) {
+        operacion = operacion.slice(0, -1) + op;
+      } else {
+        operacion += op;
+      }
+      actualizarDisplay(operacion);
+      return;
+    }
+
+    if (texto === "(" || texto === ")") {
+      operacion += texto;
+      actualizarDisplay(operacion);
+      return;
+    }
+
+    if (texto === ".") {
+      const partes = operacion.split(/[\+\-\*\/]/);
+      if (partes[partes.length - 1].includes(".")) return;
+      if (resultadoMostrado) {
+        operacion = "0.";
+        resultadoMostrado = false;
+        actualizarDisplay(operacion);
+        return;
+      }
+    }
+
+    if (!isNaN(texto)) {
+      if (resultadoMostrado) {
+        operacion = "";
+        resultadoMostrado = false;
+      }
+    }
+
+    operacion += texto;
+    actualizarDisplay(operacion);
+  }
+
+  document.querySelectorAll(".calc-btn").forEach((btn) => {
+    btn.addEventListener("click", manejarClick);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const tecla = e.key;
+    if (/^[0-9.]$/.test(tecla)) {
+      const btn = document.querySelector(`.calc-btn`);
+      const evento = { target: btn, currentTarget: btn };
+      const botonFalso = document.createElement("button");
+      botonFalso.textContent = tecla;
+      manejarClick({ target: botonFalso, closest: () => botonFalso });
+    } else if (["+", "-", "*", "/"].includes(tecla)) {
+      if (tecla === "*") {
+        const eventoFalso = { target: { textContent: "X" }, closest: () => ({ textContent: "X" }) };
+        manejarClick(eventoFalso);
+      } else {
+        const mapa = { "-": "−", "/": "÷" };
+        const eventoFalso = { target: { textContent: mapa[tecla] || tecla }, closest: () => ({ textContent: mapa[tecla] || tecla }) };
+        manejarClick(eventoFalso);
+      }
+    } else if (tecla === "Enter" || tecla === "=") {
+      const eventoFalso = { target: { textContent: "=" }, closest: () => ({ textContent: "=" }) };
+      manejarClick(eventoFalso);
+    } else if (tecla === "Backspace") {
+      const eventoFalso = { target: { textContent: "DEL" }, closest: () => ({ textContent: "DEL" }) };
+      manejarClick(eventoFalso);
+    } else if (tecla === "Escape") {
+      const eventoFalso = { target: { textContent: "AC" }, closest: () => ({ textContent: "AC" }) };
+      manejarClick(eventoFalso);
+    }
+  });
+
+  document.querySelectorAll(".calc-btn").forEach((btn) => {
+    btn.addEventListener("dblclick", (e) => {
+      e.target.style.transform = "scale(0.9)";
+      setTimeout(() => { e.target.style.transform = ""; }, 200);
+    });
+    btn.addEventListener("mouseover", (e) => {
+      e.target.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    });
+    btn.addEventListener("mouseout", (e) => {
+      e.target.style.boxShadow = "none";
+    });
+    btn.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      const texto = e.target.textContent.trim();
+      alert(`Botón: ${texto}\nTipo: Calculadora\nFunción: Operación matemática`);
+    });
+  });
+</script>

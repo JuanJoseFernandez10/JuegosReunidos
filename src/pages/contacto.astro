@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+const title = "Contacto | Juegos Reunidos";
+---
+
+    
+<Layout >
+    <div class="bg-indigo-100">
+        <div class="fixed inset-0 pointer-events-none opacity-20">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,rgba(168,85,247,0.18),transparent_45%)]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_75%,rgba(236,72,153,0.12),transparent_50%)]"></div>
+        </div>
+        <main class="relative min-h-screen pt-16 pb-24 px-5 sm:px-8 md:px-12 lg:px-20">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight bg-clip-text text-transparent text-shadow-md text-shadow-indigo-900  animate-pulse-slow">
+                        ¡HABLEMOS!
+                    </h1>
+                    <p class="mt-6 text-lg sm:text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto font-extrabold text-shadow-xs text-shadow-slate-400 leading-relaxed">
+                        ¿Ideas de juegos? ¿Bugs? ¿Quieres hacer algo juntos?  
+                    </p>
+                </div>
+                <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+                    <div class="lg:col-span-3">
+                        <div class="bg-slate-900/55 backdrop-blur-xl border border-slate-700/60 rounded-2xl p-7 sm:p-9 md:p-11 shadow-2xl shadow-purple-950/30 hover:shadow-purple-900/40 transition-shadow duration-500">
+                            <form action="" method="POST" class="space-y-7">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        required
+                                        minlength="2"
+                                        maxlength="60"
+                                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s'-]{2,60}"
+                                        class="w-full px-5 py-3.5 bg-slate-800/70 border text-white border-slate-600 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 transition-all placeholder-slate-500"
+                                        placeholder="Nombre Completo"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Email</label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        required
+                                        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                                        class="w-full px-5 py-3.5 bg-slate-800/70 border text-white border-slate-600 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 transition-all placeholder-slate-500"
+                                        placeholder="tu@gmail.com"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Tu mensaje</label>
+                                    <textarea
+                                        name="message"
+                                        rows="6"
+                                        required
+                                        minlength="10"
+                                        maxlength="800"
+                                        class="w-full px-5 py-3.5 bg-slate-800/70 border text-white border-slate-600 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 transition-all resize-none placeholder-slate-500"
+                                        placeholder="Mensaje describiendo el problema o sugerencia..."
+                                    ></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="text-sm font-medium text-slate-300 mb-3 flex justify-between">
+                                        <span>Nivel de satisfacción con la app (1–10)</span>
+                                        <span id="satisfaccion-val" class="text-purple-400 font-bold">5</span>
+                                    </label>
+                                    <input 
+                                        type="range" 
+                                        name="satisfaction" 
+                                        id="satisfaccion-range"
+                                        min="1" 
+                                        max="10" 
+                                        value="5" 
+                                        required
+                                        class="w-full h-2 bg-slate-700 rounded-full appearance-none cursor-pointer accent-purple-600"
+                                    >
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="w-full py-4 px-8 rounded-xl font-bold text-lg bg-linear-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 hover:shadow-lg hover:shadow-purple-700/40 transition-all duration-300 active:scale-[0.98] disabled:opacity-50 disabled:cursor-wait"
+                                >
+                                    Enviar Mensaje
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 space-y-8 lg:space-y-10">
+                        <div class="bg-slate-800/40 backdrop-blur-lg border border-slate-700/50 rounded-xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-indigo-800">Otras formas rápidas</h3>
+                            <div class="space-y-6 text-slate-300">
+                                <div>
+                                    <p class="font-medium text-blue-600 mb-1.5">Email principal</p>
+                                    <a href="mailto:hola@juegosreunidos.com" class="hover:text-indigo-300 transition-colors">
+                                        administrador@juegosreunidos.com
+                                    </a>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-blue-600 mb-1.5">Soporte técnico</p>
+                                    <a href="mailto:soporte@juegosreunidos.com" class="hover:text-indigo-300 transition-colors">
+                                        soporte@juegosreunidos.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800/40 backdrop-blur-lg border border-slate-700/50 rounded-xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-indigo-800">Síguenos en nuestras redes sociales</h3>
+                            <div class="flex flex-col gap-4 text-2xl text-blue-600 font-bold">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-slate-600 text-4xl">•</span>
+                                        <a href="https://twitter.com" target="_blank" class="hover:text-indigo-400 transition-colors">Twitter</a>
+                                    </div>
+                                    <img src="/public/assets/RedesSociales/x.png" alt="Twitter" class="inline w-8 h-8 ml-2 align-middle">   
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-slate-600 text-4xl">•</span>
+                                        <a href="https://discord.gg" target="_blank" class="hover:text-indigo-400 transition-colors">Discord</a>  
+                                    </div>
+                                    <img src="/public/assets/RedesSociales/discord.png" alt="Discord" class="inline w-8 h-8 ml-2 align-middle">
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-slate-600 text-4xl">•</span>
+                                        <a href="https://instagram.com" target="_blank" class="hover:text-indigo-400 transition-colors">Instagram</a>
+                                    </div>
+                                    <img src="/public/assets/RedesSociales/instagram.png" alt="Instagram" class="inline w-8 h-8 ml-2 align-middle">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const range = document.getElementById("satisfaccion-range");
+                const val = document.getElementById("satisfaccion-val");
+                if (range && val) {
+                    range.addEventListener("input", () => {
+                        val.textContent = range.value;
+                    });
+                    range.addEventListener("change", () => {
+                        val.style.color = "#a855f7";
+                        val.style.fontWeight = "bold";
+                    });
+                }
+            });
+        </script>
+    <footer>
+        <div class="flex flex-col items-center justify-center pb-10">
+            <a href="/">
+                <button class="border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white bg-indigo-400  px-5 py-2.5 rounded-lg font-medium transition-colors duration-300">
+                    &#8592; Volver al Inicio
+                </button>
+            </a>
+        </div>
+    </footer>
+    </div>
+</Layout>

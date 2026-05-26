@@ -1,0 +1,150 @@
+---
+import Login from "../Formulario/Login.astro"
+import Register from "../Formulario/Register.astro"
+---
+
+<div class="flex flex-col gap-5 items-center m-auto text-justify w-1/2 bg-amber-200 rounded-lg p-10 my-3 text-2xl text-amber-900">
+    <h2 class="font-extrabold font-serif">Principal</h2>
+    <h3 class="font-bold font-serif">¡Bienvenido a Juegos Reunidos! 🎮✨</h3>
+    <p class="font-mono">Este es tu espacio para divertirte, aprender y pasar un buen rato. Aquí encontrarás varios juegos como nuestra calculadora interactiva, la sopa de letras y muchos más que iremos incorporando con el tiempo.</p>
+
+    <p class="font-mono">Además, contamos con nuestra propia tienda, donde podrás descubrir productos, extras y contenido especial para mejorar tu experiencia.</p>
+
+    <p class="font-mono">Explora, juega y disfruta. ¡Esto no ha hecho más que empezar!</p>
+</div>
+
+<div class="my-10 w-full flex flex-col items-center justify-center">
+    <div id="login" class="visible">
+        <Login></Login>
+    </div>
+    <div id="register" class="no-visible">
+        <Register></Register>
+    </div>
+</div>
+
+<div class="flex gap-4 my-6">
+    <button id="btn-info" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all">
+        Mostrar Info (click)
+    </button>
+    <button id="btn-contador" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-all">
+        Contador: 0
+    </button>
+    <p id="output-eventos" class="text-lg text-gray-600 self-center"></p>
+</div>
+
+<style>
+    .visible{
+        display: block;
+    }
+    .no-visible{
+        display: none;
+    }
+</style>
+
+<script>
+    import { mostrarToast } from "../../scripts/toast.js";
+    import { crearModal } from "../../scripts/modal.js";
+
+    const divLogin = document.getElementById("login");
+    const divRegistro = document.getElementById("register");
+    const anclaLogin = document.getElementById("ancla-login");
+    const anclaRegistro = document.getElementById("ancla-registro");
+
+    function mostrarLogin() {
+        divLogin?.classList.remove("no-visible");
+        divLogin?.classList.add("visible");
+        divRegistro?.classList.remove("visible");
+        divRegistro?.classList.add("no-visible");
+    }
+
+    function mostrarRegistro() {
+        divLogin?.classList.remove("visible");
+        divLogin?.classList.add("no-visible");
+        divRegistro?.classList.remove("no-visible");
+        divRegistro?.classList.add("visible");
+    }
+
+    anclaLogin?.addEventListener("click", (e) => {
+        e.preventDefault();
+        mostrarRegistro();
+    });
+
+    anclaRegistro?.addEventListener("click", (e) => {
+        e.preventDefault();
+        mostrarLogin();
+    });
+
+    const btnInfo = document.getElementById("btn-info");
+    const btnContador = document.getElementById("btn-contador");
+    const outputEventos = document.getElementById("output-eventos");
+
+    btnInfo?.addEventListener("click", () => {
+        crearModal(
+            "Información",
+            `<p><strong>Juegos Reunidos</strong> es un proyecto web desarrollado con Astro, Tailwind CSS y JavaScript.</p>
+             <p class="mt-3">Incluye:</p>
+             <ul class="list-disc pl-5 mt-2">
+               <li>Manipulación dinámica del DOM</li>
+               <li>Gestión de eventos</li>
+               <li>Formularios con validación</li>
+               <li>AJAX con fetch y JSON</li>
+               <li>Carrito de compra interactivo</li>
+             </ul>`
+        );
+        outputEventos.textContent = "Modal abierto con crearModal()";
+    });
+
+    let contador = 0;
+    btnContador?.addEventListener("click", () => {
+        contador++;
+        btnContador.textContent = `Contador: ${contador}`;
+        outputEventos.textContent = `Contador incrementado: ${contador}`;
+    });
+
+    btnContador?.addEventListener("dblclick", () => {
+        contador = 0;
+        btnContador.textContent = "Contador: 0";
+        outputEventos.textContent = "Contador reiniciado (dblclick)";
+        mostrarToast("Contador reiniciado", "info");
+    });
+
+    btnContador?.addEventListener("mouseover", () => {
+        btnContador.style.transform = "scale(1.05)";
+    });
+
+    btnContador?.addEventListener("mouseout", () => {
+        btnContador.style.transform = "scale(1)";
+    });
+
+    btnContador?.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        mostrarToast("Click derecho en el contador", "warning");
+    });
+
+    btnInfo?.addEventListener("mouseover", () => {
+        btnInfo.style.transform = "scale(1.05)";
+    });
+
+    btnInfo?.addEventListener("mouseout", () => {
+        btnInfo.style.transform = "scale(1)";
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "c" || e.key === "C") {
+            contador++;
+            if (btnContador) {
+                btnContador.textContent = `Contador: ${contador}`;
+            }
+            outputEventos.textContent = `Contador: ${contador} (tecla C)`;
+        }
+        if (e.key === "i" || e.key === "I") {
+            btnInfo?.click();
+        }
+    });
+
+    document.addEventListener("keyup", (e) => {
+        if (e.key === "r" || e.key === "R") {
+            outputEventos.textContent = "Tecla R liberada (keyup)";
+        }
+    });
+</script>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@juegosreunidos.com",
+    "rol": "admin",
+    "activo": true
+  },
+  {
+    "id": 2,
+    "username": "usuario1",
+    "email": "usuario1@email.com",
+    "rol": "usuario",
+    "activo": true
+  },
+  {
+    "id": 3,
+    "username": "jugador_pro",
+    "email": "pro@email.com",
+    "rol": "usuario",
+    "activo": false
+  }
+]
